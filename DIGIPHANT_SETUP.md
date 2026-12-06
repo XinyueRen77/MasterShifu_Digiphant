@@ -31,8 +31,11 @@ Copy the Elephant folder with its original Unity `.meta` files so the scene's re
 | P2 Xinyue Ren, blue, center | Index finger up, index finger down, or two fists held in front of the chest | Jump, lie down, or kick |
 | P3 Helen, orange, right | Angle an open palm left or right | Steer left or right |
 | All three | Raise both arms together | Trigger the flight to the temple |
+| P2 at the temple | Bring one fist and one open palm together at chest height | Return the salute and trigger the ending |
 
 OpenCV captures the image. MediaPipe Gesture Recognizer supplies hand landmarks and gesture labels. Pose Landmarker tracks body landmarks, including the raised-arm pose. The Python bridge sends signals to Unity over local UDP. The P3 steering dead zone ignores small palm tilts. A ready flight pose suppresses normal hand inputs, and the game checks whether all three players are ready within a short window.
+
+When P3 steers with an open palm and P1 supplies no travel gesture, the bridge also requests forward movement. Lower the steering hand and release the travel gesture to stop. The kick trial checks whether the elephant is facing an active target within reach.
 
 ## 3. Recording and repository layout
 
