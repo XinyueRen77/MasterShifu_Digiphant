@@ -1,3 +1,7 @@
+# Setup by project version
+
+For the final three-person performance, follow the [performance setup guide](https://github.com/XinyueRen77/MasterShifu_Digiphant/blob/codex/mountain-gate-trials/DIGIPHANT_SETUP.md). The notes below document the early prototype on this branch.
+
 # DigiPhant 本机配置与测试
 
 ## 环境与文件
