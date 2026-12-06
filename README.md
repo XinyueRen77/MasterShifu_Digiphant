@@ -14,9 +14,21 @@ Three performers help an apprentice kung fu elephant pass his mountain trials. T
 
 We started on FigJam with three movement studies: a quick sidestep, a front-foot kick and a shake that travelled through the elephant’s shoulders, ears and trunk. The kick gave us a simple design question. If someone in front of a webcam made a gesture, could another person tell from the elephant and its target that the kick had landed?
 
+![Elephant on the plain Unity reference grid](Docs/Journal/solo-grid.jpg)
+
+*Week 13. The reconstructed reference stage gave us grid lines to measure how far the elephant moved.*
+
 On the original Unity grid, one performer opened a palm to walk and turned their head to steer. The grid let us see whether the elephant actually crossed the floor. In the mountain courtyard, wooden posts, a raised platform and kick targets gave those movements a purpose. During an early three-person rehearsal, the elephant changed direction near the posts while the checkpoint stayed at 2/7. We could see bodies moving in both worlds, but reaching the marker also required the players to coordinate their timing.
 
+![Three people in the live camera preview beside the wooden dummy course](Docs/Journal/team-rehearsal.jpg)
+
+*December 1 rehearsal. The preview shows three performers while the course counter stays at 2/7.*
+
 In the final performance, we divided travel, actions and heading across three camera zones. P2’s two-fist kick brought the input into the upper-body camera frame. After the fourth target fell, the performers flew to the temple together. P2 offered a fist-and-palm salute, and the elephant lifted its trunk in reply.
+
+[![The three performers raise their arms as the elephant flies toward the temple](Docs/Journal/final-flight.jpg)](https://youtu.be/uxwwsOSnuXU)
+
+*Final performance. The ambush counter reads 4/4 as the team flies to the temple.* [Watch the film on YouTube](https://youtu.be/uxwwsOSnuXU) or [open the video folder on Google Drive](https://drive.google.com/drive/folders/15_TGJDhFeNMotfrPn9UKqOZmD5xsDz67).
 
 ## Play the final three-person version
 
