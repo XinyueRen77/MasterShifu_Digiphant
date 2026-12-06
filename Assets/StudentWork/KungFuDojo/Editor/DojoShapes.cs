@@ -336,7 +336,7 @@ namespace MasterShifu.KungFuDojo
 
         // ---------- training equipment ----------
 
-        /// <summary>A wooden practice dummy (木人桩) with three arms and a leg.</summary>
+        /// <summary>A wooden practice dummy with three arms and a leg.</summary>
         public static void Dummy(MB mb)
         {
             mb.BoxOn(Vector3.zero, V(.9f, .12f, .9f), "woodDark");
@@ -349,7 +349,7 @@ namespace MasterShifu.KungFuDojo
             mb.CylBetween(V(0, .42f, -.52f), V(0, .1f, -.66f), .055f, .05f, 7, "woodLight");
         }
 
-        /// <summary>Plum-blossom poles (梅花桩): nine posts of different heights to balance on.</summary>
+        /// <summary>Plum-blossom poles: nine posts of different heights to balance on.</summary>
         public static void PlumPoles(MB mb)
         {
             float[] heights = { .55f, .85f, 1.15f, .95f, 1.4f, .7f, 1.05f, .6f, 1.25f };
@@ -559,7 +559,7 @@ namespace MasterShifu.KungFuDojo
                 mb.Tri(Point(rings, side), apex, Point(rings, side + 1), moss, Vector3.up);
         }
 
-        /// <summary>A flat auspicious cloud (祥云): rounded lobes with an outline and spiral curls. It faces -Z.</summary>
+        /// <summary>A flat auspicious cloud: rounded lobes with an outline and spiral curls. It faces -Z.</summary>
         public static void SwirlCloud(MB mb, int variant)
         {
             float[][] lobes = variant == 0

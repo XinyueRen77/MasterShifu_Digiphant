@@ -21,3 +21,14 @@
 *.user
 *.mp4
 *.mov
+*.task
+*.pyc
+*.m4v
+*.webm
+*.avi
+*.mkv
+/Frames/
+/frames/
+/CaptureFrames/
+**/recording_frames/
+**/intermediate_frames/

@@ -219,7 +219,7 @@ namespace MasterShifu.KungFuDojo
         }
 
         /// <summary>
-        /// 江湖: a realistic, rain-soaked mountain temple. Heavy cloud with one break in it, so the sun
+        /// Jianghu: a realistic, rain-soaked mountain temple. Heavy cloud with one break in it, so the sun
         /// reaches the courtyard as a few shafts and pools of light; everything else sits in cool
         /// green-grey mist, with moss on the stone and warm lanterns in the gloom.
         /// </summary>
@@ -304,7 +304,7 @@ namespace MasterShifu.KungFuDojo
         }
 
         /// <summary>
-        /// 江湖夕阳: the same weathered temple at sunset. The sun hangs just above the hall roof, its
+        /// Jianghu Sunset: the same weathered temple at sunset. The sun hangs just above the hall roof, its
         /// low gold light streams between the buildings and throws long shadows over the wet stone,
         /// and everything it misses falls into cool blue-violet shade.
         /// </summary>
