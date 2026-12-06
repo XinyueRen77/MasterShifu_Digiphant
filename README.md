@@ -12,11 +12,23 @@ Three performers help an apprentice kung fu elephant pass his mountain trials. T
 
 We started on FigJam with three movement studies: a quick sidestep, a front-foot kick and a shake that travelled through the elephant’s shoulders, ears and trunk. The kick gave us a simple design question. If someone in front of a webcam made a gesture, could another person tell from the elephant and its target that the kick had landed?
 
+![Elephant on the plain Unity reference grid](Docs/Journal/solo-grid.jpg)
+
+*Week 13. The reconstructed reference stage gave us grid lines to measure how far the elephant moved.*
+
 On the original Unity grid, one performer opened a palm to walk and turned their head to steer. The grid let us see whether the elephant actually crossed the floor. In the mountain courtyard, wooden posts, a raised platform and kick targets gave those movements a purpose. During an early three-person rehearsal, the elephant changed direction near the posts while the checkpoint stayed at 2/7. We could see bodies moving in both worlds, but reaching the marker also required the players to coordinate their timing.
+
+![Three people in the live camera preview beside the wooden dummy course](Docs/Journal/team-rehearsal.jpg)
+
+*December 1 rehearsal. The preview shows three performers while the course counter stays at 2/7.*
 
 In the final performance, we divided travel, actions and heading across three camera zones. P2’s two-fist kick brought the input into the upper-body camera frame. After the fourth target fell, the performers flew to the temple together. P2 offered a fist-and-palm salute, and the elephant lifted its trunk in reply.
 
 The default branch preserves the early solo prototype. Open the [three-person performance branch](https://github.com/XinyueRen77/MasterShifu_Digiphant/tree/codex/mountain-gate-trials) for the final scene and controls.
+
+[![The three performers raise their arms as the elephant flies toward the temple](Docs/Journal/final-flight.jpg)](https://youtu.be/uxwwsOSnuXU)
+
+*Final performance. The ambush counter reads 4/4 as the team flies to the temple.* [Watch the film on YouTube](https://youtu.be/uxwwsOSnuXU) or [open the video folder on Google Drive](https://drive.google.com/drive/folders/15_TGJDhFeNMotfrPn9UKqOZmD5xsDz67).
 
 ## Play the final three-person version
 
@@ -48,58 +60,6 @@ The [performance snapshot](https://github.com/XinyueRen77/MasterShifu_Digiphant/
 
 **Remaining limitation.** During rehearsal, the elephant moved near the wooden posts while the checkpoint stayed at 2/7. The players could see their tracking preview, but could not tell whether to repeat the gesture or reposition the elephant. We would display the recognized command beside the condition needed to advance.
 
----
-
 ## Early solo prototype on main
 
-# DigitalTwin · DigiPhant
-
-Unity 6000.6.10f1（URP 17.6.0）。打开 `Assets/DigiPhant/Scenes/DigiPhant.unity`。
-运行、校准、录制和验证记录见 [DIGIPHANT_SETUP.md](DIGIPHANT_SETUP.md)。
-
-## 从干净检出恢复资源
-
-在项目根目录运行以下命令。使用 Apple Silicon Mac 上的 Python 3.13 或兼容版本。
-这些命令面向干净检出，若本地已有资源，先检查差异并保留本地修改。
-
-```sh
-git clone https://github.com/kommanderpi/studentstarter.git DigiPhantStarter
-git -C DigiPhantStarter checkout --detach 4e6dab5271c618d1c0bfb2022c41c0d37cd8d69f
-cp -R DigiPhantStarter/Elephant Assets/Elephant
-cp DigiPhantStarter/Elephant.meta Assets/Elephant.meta
-python3 -m venv DigiPhantStarter/Tracking/.venv
-DigiPhantStarter/Tracking/.venv/bin/python -m pip install -r DigiPhantStarter/Tracking/requirements.txt
-```
-
-姿态模型随 starter 位于 `DigiPhantStarter/Tracking/pose_landmarker_full.task`。
-然后在 Unity 中打开项目和上述场景。场景、DigiPhant 脚本和元数据已纳入本仓库。
-团队版演出视频验收并上传 Drive 后，将观看链接添加到此处。
-
-## MediaPipe 手势驾驶
-
-在项目根目录运行一次，下载 Google 的 Gesture Recognizer 模型：
-
-```sh
-curl -fL https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task -o DigiPhantStarter/Tracking/gesture_recognizer.task
-```
-
-打开 DigiPhant 场景，按 **Play**，选人数、追踪模式和 **Camera**，
-勾选 **P1 right-hand driving**。手势驾驶在识别到 P1 后即可使用。身体骨骼控制与录制仍需设定 10 秒中立姿势。单人试玩可选 **1 → Seated / upper body**。
-右手保持在画面内，正对镜头。三人模式下只有 P1 的右手负责驾驶，其他身体动作仍按原分工控制骨骼。
-
-| P1 右手 | 大象 |
-| --- | --- |
-| 张掌 | 前行，播放走路动画 |
-| 握拳 | 后退，播放倒退动画 |
-| 张掌或握拳，同时向自己的左边或右边转头 | 按转头幅度向同一侧转向 |
-| 只伸食指朝上 | 跳一次。手势释放后可再跳 |
-| 只伸食指朝下 | 播放 `lay` 下蹲，松开回到站姿 |
-| 其它手势或手离开画面 | 停止移动 |
-
-头朝正前方时沿直线行进。方向以 P1 自己的左右为准。转向由鼻尖相对双眼的位置估计，脸部关键点不可见时回到直行。
-跳跃使用运行时抛物线和已有的跑步姿态，前进中起跳可保留起跳时的前进速度。
-取消勾选可恢复原来的身体驾驶。若刚下载完模型，重新进入 Play 或点击预览的 **Retry**。
-
-Unity 编辑器自动运行本仓库的 `Tracking/bridge.py`，继续使用 starter 的环境和姿态模型。
-Gesture Recognizer 复用同一张相机帧，使用姿态追踪的 P1 右腕定位驾驶者。
-官方模型 SHA-256 为 `97952348cf6a6a4915c2ea1496b4b37ebabc50cbbf80571435643c455f2b0482`。
+Open `Assets/DigiPhant/Scenes/DigiPhant.unity` for the original grid experiment. In solo mode an open palm moved the elephant forward and a fist reversed it. Turning the head while holding a travel gesture steered the elephant. Pointing up triggered a jump; pointing down lowered the elephant. See the [setup notes](DIGIPHANT_SETUP.md) for calibration and recording.

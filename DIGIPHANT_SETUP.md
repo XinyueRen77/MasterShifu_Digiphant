@@ -1,43 +1,33 @@
-# Setup by project version
+# DigiPhant setup on main
 
-For the final three-person performance, follow the [performance setup guide](https://github.com/XinyueRen77/MasterShifu_Digiphant/blob/codex/mountain-gate-trials/DIGIPHANT_SETUP.md). The notes below document the early prototype on this branch.
+For the finished performance, use the [three-player scene and setup guide](https://github.com/XinyueRen77/MasterShifu_Digiphant/blob/codex/mountain-gate-trials/DIGIPHANT_SETUP.md). This branch contains the earlier solo grid scene.
 
-# DigiPhant 本机配置与测试
+## Restore the solo project
 
-## 环境与文件
+The prototype used Unity 6000.6.10f1, URP 17.6.0 and Python 3.13 on an Apple Silicon Mac. Start from a clean checkout:
 
-- Apple Silicon Mac，macOS 26.6.2。Unity Personal，Unity 6000.6.10f1，URP 17.6.0。
-- Python 3.13.2。环境位于 `DigiPhantStarter/Tracking/.venv`，使用原始依赖 MediaPipe 0.10.35 和 opencv-contrib-python 4.14.0.94。
-- Starter 来源为 https://github.com/kommanderpi/studentstarter.git，使用提交 `4e6dab5271c618d1c0bfb2022c41c0d37cd8d69f`。克隆位于项目根目录，与 Assets 同级。
-- 导入了 `Assets/Elephant` 和 `Assets/DigiPhant` 及原始元数据。运行现成的 DigiPhant 场景，保留项目原有 SampleScene 和 URP 设置。
-- 对导入的 `Assets/DigiPhant/Editor/DigiPhantSetup.cs` 增加一行，使坐姿验证在 Camera 模式中执行。沿用原有运行时、录制脚本和 Python 依赖，无需额外插件。Savannah Course 为可选内容，本次使用参考舞台。
-- 项目使用独立的本地 Git 仓库。恢复命令见 [README.md](README.md)。共享 Elephant 资源、starter、模型、虚拟环境、缓存和录制文件由 Git 忽略。
+```sh
+git clone https://github.com/XinyueRen77/MasterShifu_Digiphant.git
+cd MasterShifu_Digiphant
+git clone https://github.com/kommanderpi/studentstarter.git DigiPhantStarter
+git -C DigiPhantStarter checkout --detach 4e6dab5271c618d1c0bfb2022c41c0d37cd8d69f
+cp -R DigiPhantStarter/Elephant Assets/Elephant
+cp DigiPhantStarter/Elephant.meta Assets/Elephant.meta
+python3.13 -m venv DigiPhantStarter/Tracking/.venv
+DigiPhantStarter/Tracking/.venv/bin/python -m pip install -r DigiPhantStarter/Tracking/requirements.txt
+curl -fL https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task -o DigiPhantStarter/Tracking/gesture_recognizer.task
+```
 
-## 三人操作
+Open `Assets/DigiPhant/Scenes/DigiPhant.unity`, press Play, select one performer and enable Camera and P1 right-hand driving. For seated tracking, keep shoulders and hands visible. Allow camera access in macOS and select Retry if the preview stalls.
 
-1. 在 Unity 打开 `Assets/DigiPhant/Scenes/DigiPhant.unity`，按 Play。编辑器启动相机桥接，默认相机索引为 0。若预览停住，从系统的「隐私与安全性 → 相机」检查权限，再点 **Retry**。
-2. 选人数 **3**，选择 **Full body** 或 **Seated / upper body**，然后点 **Camera**。全身模式需看见髋部和脚，坐姿模式需看见肩膀和双手。初次按未镜像预览从左到右分配编号。
-3. 确认三人都取得编号，点击 **Set neutral pose (10 seconds)**，在舒适的中立姿势保持静止直到显示 **Neutral pose saved**。可选 **1** 先做单人调试。用 **Test sliders** 可独立测试骨骼。
-4. P1 控制前腿，左手高度控制前进或后退，身体倾斜控制转向。P2 控制后腿，倾斜控制尾巴。P3 倾斜转动头部，右手高度卷动象鼻，双手间距控制耳朵。坐姿模式用抬手替代抬脚，用肩膀倾斜替代身体侧倾。
-5. 遮挡或交叉后若编号错位，点 **Reassign people** 并重新校准。人数或追踪模式变化也需重新校准。**Return to starting position** 会回到起点并清除校准。停止 Play 会结束 Unity 启动的相机桥接。
+## Calibration and tracking
 
-## 数据与录制
+For body controls, stand in the assigned camera slot and hold a comfortable neutral pose for the ten-second calibration. Use Test sliders to check the rig independently. If slots swap after players cross, select Reassign people and recalibrate. The original collective rig assigns front legs to P1, hind legs and tail to P2, and head, trunk and ears to P3.
 
-OpenCV 从相机取帧，MediaPipe 在本机估计姿态。Python 把每个编号的六项信号和置信度发到本机 UDP 5055，同时把压缩预览发到 5057。Unity 通过 5056 向 Python 下发人数、模式与重置。Unity 用当前信号减去中立姿势基线，经置信度筛选和平滑后驱动骨骼和行走动画。默认置信度阈值为 0.5，追踪超时为 0.5 秒。
+OpenCV captures frames. MediaPipe estimates landmarks locally. The bridge sends movement signals to UDP port 5055 and preview frames to 5057. Unity sends configuration and reset commands to 5056. The reference configuration uses a confidence threshold of 0.5 and a tracking timeout of 0.5 seconds.
 
-相机模式校准后，保持 Game 视图可见，点 **Record performance**。录完点 **Stop recording and save**，等 Saved。视频在 `Recordings/<session>/performance.mp4`，包含预览与大象，没有音频。播放检查每个人的动作和视频首尾，然后上传到团队 Drive，在 README 添加有访问权限的链接。导出失败时可根据 starter 的 `RECORDING.md` 用保留的帧重新编码。
+## Recording and validation
 
-## 本机验证
+Keep the Game view visible, select Record performance, then Stop recording and save. The silent camera-and-game recording is written to `Recordings/<session>/performance.mp4`. The starter’s RECORDING.md describes recovery from intermediate frames.
 
-- 导入时核对了 124 项资源和模型校验和。Python `pip check` 通过，11 项测试通过，覆盖追踪、预览及 MP4 编码。
-- Unity 编译及内置验证通过。覆盖骨骼、滑杆、坐姿、校准倒计时、模拟 UDP、追踪超时及步态。实际 Game 视图显示了走动的大象与 URP 材质。
-- 相机索引 0 实机预览成功。单人坐姿模式收到实时 UDP 数据，Unity 报告 P1 已追踪。
-- 用户选择和队友一起完成人体动作测试。三人编号、现场中立校准、实际动作验证、Game 视图录像及 Drive 上传留待该测试。自动编码测试已通过。
-- 在独立的干净 Git 检出中按 README 恢复原始 Elephant 资源和 Python 环境。11 项 Python 测试及 Unity 的骨骼/追踪和步态两套验证再次通过。
-
-## 手势驾驶扩展
-
-另加 MediaPipe Gesture Recognizer，使用 P1 右手驾驶。设置、模型下载和手势表见 README。
-桥接脚本在本仓库的 `Tracking/`，模型放在 starter 的 `Tracking/` 目录。
-新增 3 项 Python 手势测试，原有 11 项 Python 测试通过，官方模型可运行 VIDEO 推理。
-Unity 验证覆盖张掌转向、握拳倒退、单次起跳、落地、下蹲与追踪超时。真人手势联动仍需现场验证。
+Early checks covered model checksums, Python dependencies, the rig, seated mode, calibration, simulated UDP input, tracking timeout and gait. The solo camera test tracked P1 on camera index 0. The hand-driving extension added three gesture tests alongside the starter’s eleven tests.
